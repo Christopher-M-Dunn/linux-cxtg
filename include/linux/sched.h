@@ -53,6 +53,8 @@
 #include <generated/rq-offsets.h>
 #endif
 
+#include <linux/cx_kernel_structs.h>
+
 /* task_struct member predeclarations (sorted alphabetically): */
 struct audit_context;
 struct bio_list;
@@ -1631,9 +1633,21 @@ struct task_struct {
 	struct user_event_mm		*user_event_mm;
 #endif
 
+
+	cxu_t *cxu_data;
+	u32   *cx_permission;
+	u32   cx_index;
+	u32   cx_status;
+
 #ifdef CONFIG_UNWIND_USER
 	struct unwind_task_info		unwind_info;
 #endif
+
+	/*
+	 * New fields for task_struct should be added above here, so that
+	 * they are included in the randomized portion of task_struct.
+	 */
+	randomized_struct_fields_end
 
 	/* CPU-specific state of this task: */
 	struct thread_struct		thread;

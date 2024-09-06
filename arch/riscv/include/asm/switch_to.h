@@ -15,6 +15,8 @@
 #include <asm/ptrace.h>
 #include <asm/csr.h>
 
+#include <linux/cx_kern_funcs.h>
+
 #ifdef CONFIG_FPU
 extern void __fstate_save(struct task_struct *save_to);
 extern void __fstate_restore(struct task_struct *restore_from);
@@ -110,6 +112,15 @@ static inline bool switch_to_should_flush_icache(struct task_struct *task)
 #define __set_prev_cpu(thread)
 #endif
 
+static inline void __switch_to_cxu(struct task_struct *__prev, struct task_struct *__next) {
+	if (__prev->cx_permission != NULL) {
+		cx_context_save(__prev);
+	}
+
+	if (__next->cx_permission != NULL) {
+		cx_context_restore(__next);
+	}
+}
 #define switch_to(prev, next, last)			\
 do {							\
 	struct task_struct *__prev = (prev);		\

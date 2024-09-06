@@ -17,6 +17,9 @@
 
 #include <linux/uaccess.h>
 
+#include <linux/cx_kernel_structs.h>
+
+
 static struct signal_struct init_signals = {
 	.nr_threads	= 1,
 	.thread_head	= LIST_HEAD_INIT(init_task.thread_node),
@@ -253,8 +256,16 @@ struct task_struct init_task __aligned(L1_CACHE_BYTES) = {
 #ifdef CONFIG_SCHED_MM_CID
 	.mm_cid		= { .cid = MM_CID_UNSET, },
 #endif
+	.cxu_data = NULL,
+	.cx_permission = NULL,
+	.cx_index = 0,
+	.cx_status = 0,
 };
 EXPORT_SYMBOL(init_task);
+
+cxu_info_t cxu[NUM_CXUS];
+EXPORT_SYMBOL(cxu);
+
 
 /*
  * Initial thread structure. Alignment of this is handled by a special

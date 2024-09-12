@@ -133,6 +133,7 @@ do {							\
 	if (switch_to_should_flush_icache(__next))	\
 		local_flush_icache_all();		\
 	__switch_to_envcfg(__next);			\
+	__switch_to_cxu(__prev, __next);		\
 	((last) = __switch_to(__prev, __next));		\
 } while (0)
 

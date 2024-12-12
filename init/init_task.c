@@ -253,8 +253,16 @@ struct task_struct init_task __aligned(L1_CACHE_BYTES) = {
 #ifdef CONFIG_SCHED_MM_CID
 	.mm_cid		= { .cid = MM_CID_UNSET, },
 #endif
+	.mcx_table = NULL,
+	.cx_os_state_table = NULL,
+	.cx_table_avail_indices = NULL,
+	.cx_index = 0,
+	.cx_status = 0,
 };
 EXPORT_SYMBOL(init_task);
+
+cx_entry_t cx_map[NUM_CX];
+EXPORT_SYMBOL(cx_map);
 
 /*
  * Initial thread structure. Alignment of this is handled by a special

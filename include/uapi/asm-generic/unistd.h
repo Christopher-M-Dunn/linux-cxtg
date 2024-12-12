@@ -860,8 +860,19 @@ __SYSCALL(__NR_file_setattr, sys_file_setattr)
 #define __NR_listns 470
 __SYSCALL(__NR_listns, sys_listns)
 
+#define __NR_cx_open 471
+__SYSCALL(__NR_cx_open, sys_cx_open)
+#define __NR_cx_close 472
+__SYSCALL(__NR_cx_close, sys_cx_close)
+#define __NR_context_save 473
+__SYSCALL(__NR_context_save, sys_context_save)
+#define __NR_context_restore 474
+__SYSCALL(__NR_context_restore, sys_context_restore)
+#define __NR_do_nothing 475
+__SYSCALL(__NR_do_nothing, sys_do_nothing)
+
 #undef __NR_syscalls
-#define __NR_syscalls 471
+#define __NR_syscalls 476
 
 /*
  * 32 bit systems traditionally used different

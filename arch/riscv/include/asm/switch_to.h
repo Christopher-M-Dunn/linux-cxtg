@@ -15,6 +15,9 @@
 #include <asm/ptrace.h>
 #include <asm/csr.h>
 
+#include <linux/kern_funcs.h>
+#include "../../../../../include/utils.h"
+
 #ifdef CONFIG_FPU
 extern void __fstate_save(struct task_struct *save_to);
 extern void __fstate_restore(struct task_struct *restore_from);
@@ -88,6 +91,20 @@ static inline void __switch_to_envcfg(struct task_struct *next)
 			:: "r" (next->thread.envcfg) : "memory");
 }
 
+static inline void __switch_to_cx(struct task_struct *prev,
+				   struct task_struct *next)
+{
+	/* Saving */
+	if (prev->mcx_table != NULL) {
+		cx_context_save(prev);
+	}
+
+	/* Restoring */
+	if (next->mcx_table != NULL) {
+		cx_context_restore(next);
+	}
+}
+
 extern struct task_struct *__switch_to(struct task_struct *,
 				       struct task_struct *);
 
@@ -115,6 +132,7 @@ do {							\
 	struct task_struct *__prev = (prev);		\
 	struct task_struct *__next = (next);		\
 	__set_prev_cpu(__prev->thread);			\
+	__switch_to_cx(__prev, __next);   \
 	if (has_fpu())					\
 		__switch_to_fpu(__prev, __next);	\
 	if (has_vector() || has_xtheadvector())		\

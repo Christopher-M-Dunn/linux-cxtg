@@ -870,9 +870,11 @@ __SYSCALL(__NR_context_save, sys_context_save)
 __SYSCALL(__NR_context_restore, sys_context_restore)
 #define __NR_do_nothing 475
 __SYSCALL(__NR_do_nothing, sys_do_nothing)
+#define __NR_test_syscall_brandon 476
+__SYSCALL(__NR_test_syscall_brandon, sys_test_syscall_brandon)
 
 #undef __NR_syscalls
-#define __NR_syscalls 476
+#define __NR_syscalls 477
 
 /*
  * 32 bit systems traditionally used different

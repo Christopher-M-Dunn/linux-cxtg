@@ -436,6 +436,11 @@ SYSCALL_DEFINE0(context_restore)
 	return cx_context_restore(current);
 }
 
+SYSCALL_DEFINE0(do_nothing)
+{
+	return 0;
+}
+
 SYSCALL_DEFINE0(test_syscall_brandon)
 {
     // pr_info("pid: %d\n", current->pid);

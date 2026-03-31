@@ -411,3 +411,5 @@
 468	common	file_getattr			sys_file_getattr
 469	common	file_setattr			sys_file_setattr
 470	common	listns				sys_listns
+471	common	cx_open				sys_cx_open
+472	common	cx_close			sys_cx_close

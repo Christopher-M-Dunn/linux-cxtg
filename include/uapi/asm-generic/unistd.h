@@ -824,9 +824,9 @@ __SYSCALL(__NR_futex_wake, sys_futex_wake)
 __SYSCALL(__NR_futex_wait, sys_futex_wait)
 #define __NR_futex_requeue 456
 __SYSCALL(__NR_futex_requeue, sys_futex_requeue)
-#define __NR_cx_open 457
+#define __NR_cx_open 471
 __SYSCALL(__NR_cx_open, sys_cx_open)
-#define __NR_cx_close 458
+#define __NR_cx_close 472
 __SYSCALL(__NR_cx_close, sys_cx_close)
 
 #define __NR_statmount   457
@@ -865,7 +865,7 @@ __SYSCALL(__NR_file_setattr, sys_file_setattr)
 __SYSCALL(__NR_listns, sys_listns)
 
 #undef __NR_syscalls
-#define __NR_syscalls 471
+#define __NR_syscalls 473
 
 /*
  * 32 bit systems traditionally used different

@@ -273,7 +273,8 @@ SYSCALL_DEFINE3(cx_open, int, cx_guid, int, cx_share, int, cx_share_sel)
 	// Check to see if there is a free cx_sel_table index
 	// TODO: task_lock(current);?
 	int cx_index = front(current->cx_table_avail_indices);
-
+	
+	//TODO: not right in rare case table full & stateless sel & resident in sel table, should not quit
 	if (cx_index < 1) {
 		return -1;
 	}
